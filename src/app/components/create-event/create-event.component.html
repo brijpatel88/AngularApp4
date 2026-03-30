@@ -1,0 +1,106 @@
+<mat-card class="form-card">
+  <div class="card-top">
+    <div>
+      <h2>Create Event</h2>
+      <p>Use the reactive form below to create a new event with full validation.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="createEventForm" (ngSubmit)="onSubmit()" class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Event Title</mat-label>
+      <input matInput formControlName="title" placeholder="Enter event title">
+      @if (f.title.touched && f.title.hasError('required')) {
+        <mat-error>Event title is required.</mat-error>
+      }
+      @if (f.title.touched && f.title.hasError('minlength')) {
+        <mat-error>Title must be at least 3 characters.</mat-error>
+      }
+      @if (f.title.touched && f.title.hasError('titleTaken')) {
+        <mat-error>This event title already exists.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        @for (category of categories; track category) {
+          <mat-option [value]="category">{{ category }}</mat-option>
+        }
+      </mat-select>
+      @if (f.category.touched && f.category.hasError('required')) {
+        <mat-error>Category is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Location</mat-label>
+      <input matInput formControlName="location" placeholder="Event location">
+      @if (f.location.touched && f.location.hasError('required')) {
+        <mat-error>Location is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput type="date" formControlName="date" [min]="today">
+      @if (f.date.touched && f.date.hasError('required')) {
+        <mat-error>Date is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Start Time</mat-label>
+      <input matInput type="time" formControlName="startTime">
+      @if (f.startTime.touched && f.startTime.hasError('required')) {
+        <mat-error>Start time is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>End Time</mat-label>
+      <input matInput type="time" formControlName="endTime">
+      @if (f.endTime.touched && f.endTime.hasError('required')) {
+        <mat-error>End time is required.</mat-error>
+      }
+    </mat-form-field>
+
+    @if (createEventForm.hasError('invalidTimeRange')) {
+      <div class="full-width form-error">
+        End time must be later than start time.
+      </div>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>Organizer Email</mat-label>
+      <input matInput type="email" formControlName="organizerEmail" placeholder="name@example.com">
+      @if (f.organizerEmail.touched && f.organizerEmail.hasError('required')) {
+        <mat-error>Email is required.</mat-error>
+      }
+      @if (f.organizerEmail.touched && f.organizerEmail.hasError('email')) {
+        <mat-error>Please enter a valid email address.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea
+        matInput
+        rows="4"
+        formControlName="description"
+        placeholder="Enter a meaningful event description"></textarea>
+      @if (f.description.touched && f.description.hasError('required')) {
+        <mat-error>Description is required.</mat-error>
+      }
+      @if (f.description.touched && f.description.hasError('minlength')) {
+        <mat-error>Description must be at least 10 characters.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="full-width button-row">
+      <button mat-raised-button color="primary" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Saving...' : 'Create Event' }}
+      </button>
+    </div>
+  </form>
+</mat-card>

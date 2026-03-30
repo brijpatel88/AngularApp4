@@ -1,0 +1,77 @@
+<mat-card class="form-card">
+  <div class="card-top">
+    <h2>RSVP Form</h2>
+    <p>This template-driven form allows users to RSVP for an event.</p>
+  </div>
+
+  <form #rsvpForm="ngForm" (ngSubmit)="onSubmit(rsvpForm)" class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Full Name</mat-label>
+      <input
+        matInput
+        name="name"
+        [(ngModel)]="rsvpData.name"
+        #name="ngModel"
+        required
+        minlength="2"
+        placeholder="Enter your name">
+      @if (name.invalid && name.touched) {
+        <mat-error>Name is required and must be at least 2 characters.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input
+        matInput
+        type="email"
+        name="email"
+        [(ngModel)]="rsvpData.email"
+        #email="ngModel"
+        required
+        email
+        placeholder="Enter your email">
+      @if (email.invalid && email.touched) {
+        <mat-error>Please enter a valid email address.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Select Event</mat-label>
+      <mat-select
+        name="eventTitle"
+        [(ngModel)]="rsvpData.eventTitle"
+        #eventTitle="ngModel"
+        required>
+        @for (event of events; track event.id) {
+          <mat-option [value]="event.title">{{ event.title }}</mat-option>
+        }
+      </mat-select>
+      @if (eventTitle.invalid && eventTitle.touched) {
+        <mat-error>Please select an event.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Message</mat-label>
+      <textarea
+        matInput
+        rows="3"
+        name="message"
+        [(ngModel)]="rsvpData.message"
+        #message="ngModel"
+        required
+        minlength="5"
+        placeholder="Optional details or note"></textarea>
+      @if (message.invalid && message.touched) {
+        <mat-error>Message is required and must be at least 5 characters.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="full-width button-row">
+      <button mat-raised-button color="accent" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Submitting...' : 'Submit RSVP' }}
+      </button>
+    </div>
+  </form>
+</mat-card>

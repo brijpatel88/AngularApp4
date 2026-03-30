@@ -1,0 +1,42 @@
+<section class="list-section">
+  <div class="section-header">
+    <h2>Upcoming Events</h2>
+    <p>All created events are displayed here in a clean, card-based layout.</p>
+  </div>
+
+  @if (events.length > 0) {
+    <div class="event-grid">
+      @for (event of events; track event.id) {
+        <mat-card class="event-card">
+          <mat-card-header>
+            <mat-card-title>{{ event.title }}</mat-card-title>
+            <mat-card-subtitle>{{ event.category }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <div class="event-info">
+              <p><mat-icon>location_on</mat-icon> {{ event.location }}</p>
+              <p><mat-icon>calendar_month</mat-icon> {{ event.date }}</p>
+              <p><mat-icon>schedule</mat-icon> {{ event.startTime }} - {{ event.endTime }}</p>
+              <p><mat-icon>mail</mat-icon> {{ event.organizerEmail }}</p>
+            </div>
+
+            <p class="description">{{ event.description }}</p>
+
+            <mat-chip-set>
+              <mat-chip color="primary" highlighted>
+                {{ event.attendees || 0 }} Attendees
+              </mat-chip>
+            </mat-chip-set>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <mat-icon>event_busy</mat-icon>
+      <h3>No events yet</h3>
+      <p>Create your first event using the form above.</p>
+    </div>
+  }
+</section>

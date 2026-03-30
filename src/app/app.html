@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+
+<div class="hero-section">
+  <div class="hero-content">
+    <span class="hero-badge">Modern Angular + Material UI</span>
+    <h1>Plan, Create, and Manage Events Beautifully</h1>
+    <p>
+      This event planner app demonstrates reactive forms, template-driven forms,
+      validation, custom validators, Angular Material, and user-friendly error handling.
+    </p>
+  </div>
+</div>
+
+<main class="page-shell">
+  <section class="tabs-card">
+    <mat-tab-group animationDuration="300ms" class="custom-tabs">
+      <mat-tab label="Create Event">
+        <div class="tab-content">
+          <app-create-event (eventCreated)="loadEvents()"></app-create-event>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="RSVP Form">
+        <div class="tab-content">
+          <app-rsvp-form [events]="events"></app-rsvp-form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Event List">
+        <div class="tab-content">
+          @if (loading) {
+            <div class="loader-wrap">
+              <mat-spinner diameter="45"></mat-spinner>
+              <p>Loading events...</p>
+            </div>
+          } @else {
+            <app-event-list [events]="events"></app-event-list>
+          }
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </section>
+</main>
